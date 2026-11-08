@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8" />
-    <link rel="shortcut icon" href="assets/images/favicon.ico" type="image/x-icon" />
+    <link rel="icon" href="assets/images/Logo.webp" type="image/webp" />
+    <link rel="apple-touch-icon" href="assets/images/Logo.webp" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
     <title>Tanveer | Web Developer</title>
 
@@ -43,18 +44,12 @@
         </div>
     </header>
 
-    <div class="sidebar" id="sidebar">
-        <button class="sidebar-close" id="sidebarClose">&times;</button>
-        <nav class="sidebar-nav">
-            <ul>
-                <li><a href="#intro">Intro</a></li>
-                <li><a href="#description">Expertise</a></li>
-                <li><a href="pages/projects.html">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+    <div class="mini-menu" id="miniMenu">
+        <a href="#intro">Intro</a>
+        <a href="#description">Expertise</a>
+        <a href="pages/projects.html">Projects</a>
+        <a href="#contact">Contact</a>
     </div>
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <section id="banner" class="section">
         <div class="content-fit">
@@ -91,7 +86,7 @@
             <div class="des">
                 <h2 class="title">Get in Touch</h2>
                 <div class="contact-icons">
-                    <a href="mailto:muhammadtanveerabbas.dev@gmail.com" class="contact-icon" title="Send Email">
+                    <a href="mailto:muhammadtanveerabbas.contact@gmail.com" class="contact-icon" title="Send Email">
                         <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
                             <path
                                 d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
@@ -124,10 +119,8 @@
     </section>
 
     <script>
-        document.fonts.ready.then(() => {
-            document.documentElement.style.visibility = 'visible';
-            document.documentElement.style.opacity = '1';
-        });
+        document.documentElement.style.visibility = 'visible';
+        document.documentElement.style.opacity = '1';
 
         // Theme management
         const themeToggle = document.getElementById('themeToggle');
@@ -163,31 +156,27 @@
             });
         });
 
-        // Mobile menu
+        // Mini menu
         const menuToggle = document.getElementById('menuToggle');
-        const sidebar = document.getElementById('sidebar');
-        const sidebarOverlay = document.getElementById('sidebarOverlay');
-        const sidebarClose = document.getElementById('sidebarClose');
+        const miniMenu = document.getElementById('miniMenu');
 
-        menuToggle.addEventListener('click', function () {
-            sidebar.classList.add('active');
-            sidebarOverlay.classList.add('active');
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            miniMenu.classList.toggle('active');
+            menuToggle.classList.toggle('open');
         });
 
-        sidebarClose.addEventListener('click', function () {
-            sidebar.classList.remove('active');
-            sidebarOverlay.classList.remove('active');
+        document.addEventListener('click', (e) => {
+            if (!miniMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+                miniMenu.classList.remove('active');
+                menuToggle.classList.remove('open');
+            }
         });
 
-        sidebarOverlay.addEventListener('click', function () {
-            sidebar.classList.remove('active');
-            sidebarOverlay.classList.remove('active');
-        });
-
-        document.querySelectorAll('.sidebar-nav a').forEach(link => {
-            link.addEventListener('click', function () {
-                sidebar.classList.remove('active');
-                sidebarOverlay.classList.remove('active');
+        miniMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                miniMenu.classList.remove('active');
+                menuToggle.classList.remove('open');
             });
         });
     </script>

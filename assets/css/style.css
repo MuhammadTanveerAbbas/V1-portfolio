@@ -702,6 +702,10 @@ body.light-theme .toggle-icon span {
 }
 
 .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
     padding: 0.75rem 1.5rem;
     border-radius: 6px;
     text-decoration: none;
@@ -709,6 +713,10 @@ body.light-theme .toggle-icon span {
     transition: all 0.3s ease;
     text-align: center;
     flex: 1;
+}
+
+.btn svg {
+    flex-shrink: 0;
 }
 
 .btn-preview {
@@ -723,31 +731,94 @@ body.light-theme .toggle-icon span {
     border: 2px solid rgba(255, 255, 255, 0.3);
 }
 
-.social-links {
-    display: flex;
-    justify-content: center;
-    gap: 1.5rem;
-    margin-top: 2rem;
+/* ========== Footer ========== */
+.site-footer {
+    border-top: 1px solid rgba(128, 128, 128, 0.2);
+    padding: 2.5rem 2rem 1.5rem;
 }
 
-.social-link {
+.footer-fit {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-mark {
+    --wave: linear-gradient(105deg,
+            rgba(128, 128, 128, 0.3) 0%,
+            rgba(128, 128, 128, 0.3) 43%,
+            rgba(255, 255, 255, 0.85) 50%,
+            rgba(128, 128, 128, 0.3) 57%,
+            rgba(128, 128, 128, 0.3) 100%);
+    --glow: rgba(255, 255, 255, 0);
+    --glow-hover: rgba(255, 255, 255, 0.45);
+    --mx: 50%;
+    --my: 50%;
+    display: block;
+    font-family: 'Devil Breeze', 'Brush Script MT', 'Lucida Handwriting', cursive;
+    font-size: min(calc(24.1vw - 15.45px), 18rem);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    text-align: center;
+    text-decoration: none;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    background-image:
+        radial-gradient(circle at var(--mx) var(--my), var(--glow) 0%, transparent 42%),
+        var(--wave);
+    background-size: 100% 100%, 200% 100%;
+    background-repeat: no-repeat, repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: footer-wave 8s cubic-bezier(0.33, 0, 0.67, 1) infinite;
+}
+
+.footer-mark:hover {
+    --glow: var(--glow-hover);
+}
+
+@keyframes footer-wave {
+
+    0% {
+        background-position: 0 0, 118% 0;
+    }
+
+    100% {
+        background-position: 0 0, -18% 0;
+    }
+}
+
+.footer-base {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 50px;
-    height: 50px;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(128, 128, 128, 0.15);
+    font-size: 0.8125rem;
+    text-align: center;
     color: #808080;
-    background: rgba(128, 128, 128, 0.1);
-    border: 2px solid rgba(128, 128, 128, 0.2);
-    border-radius: 50%;
-    transition: all 0.3s ease;
 }
 
-.social-link:hover {
+.footer-up {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    color: #808080;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-up:hover {
     color: #ffffff;
-    background: rgba(128, 128, 128, 0.2);
-    border-color: rgba(255, 255, 255, 0.3);
-    transform: translateY(-3px);
+}
+
+.footer-mark:focus-visible,
+.footer-up:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
 }
 
 /* Light theme for projects */
@@ -812,15 +883,52 @@ body.light-theme .btn-github {
     border-color: rgba(0, 0, 0, 0.3);
 }
 
-body.light-theme .social-link {
-    background: rgba(0, 0, 0, 0.05);
-    border-color: rgba(0, 0, 0, 0.1);
-    color: #808080;
+body.light-theme .site-footer,
+body.light-theme .footer-base {
+    border-color: rgba(0, 0, 0, 0.15);
 }
 
-body.light-theme .social-link:hover {
-    background: rgba(0, 0, 0, 0.1);
-    border-color: rgba(0, 0, 0, 0.2);
+body.light-theme .footer-mark {
+    --wave: linear-gradient(105deg,
+            rgba(0, 0, 0, 0.15) 0%,
+            rgba(0, 0, 0, 0.15) 43%,
+            rgba(0, 0, 0, 0.5) 50%,
+            rgba(0, 0, 0, 0.15) 57%,
+            rgba(0, 0, 0, 0.15) 100%);
+    --glow-hover: rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .footer-mark,
+    body.light-theme .footer-mark {
+        animation: none;
+        background-image: none;
+        -webkit-background-clip: border-box;
+        background-clip: border-box;
+        -webkit-text-fill-color: currentcolor;
+    }
+
+    .footer-mark {
+        color: rgba(128, 128, 128, 0.3);
+    }
+
+    body.light-theme .footer-mark {
+        color: rgba(0, 0, 0, 0.15);
+    }
+}
+
+@media (forced-colors: active) {
+
+    .footer-mark {
+        animation: none;
+        background-image: none;
+        color: CanvasText;
+        -webkit-text-fill-color: CanvasText;
+    }
+}
+
+body.light-theme .footer-up:hover {
     color: #000000;
 }
 
@@ -933,5 +1041,14 @@ body.light-theme .social-link:hover {
     .tag {
         font-size: 0.6rem;
         padding: 0.1rem 0.4rem;
+    }
+
+    .site-footer {
+        padding: 2rem 2rem 1rem;
+    }
+
+    .footer-base {
+        flex-direction: column;
+        align-items: center;
     }
 }

@@ -118,32 +118,26 @@
         </div>
     </section>
 
+    <footer class="site-footer">
+        <div class="footer-fit">
+            <a href="#banner" class="footer-mark">TANVEER</a>
+            <div class="footer-base">
+                <p>&copy; Muhammad Tanveer Abbas</p>
+                <a href="#banner" class="footer-up">
+                    Back to top
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 19V5M5 12l7-7 7 7" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/theme.js"></script>
     <script>
         document.documentElement.style.visibility = 'visible';
         document.documentElement.style.opacity = '1';
-
-        // Theme management
-        const themeToggle = document.getElementById('themeToggle');
-        const body = document.body;
-
-        // Apply saved theme on page load (default to light theme)
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        if (savedTheme === 'light') {
-            body.classList.add('light-theme');
-            themeToggle.classList.add('active');
-        }
-
-        themeToggle.addEventListener('click', function () {
-            body.classList.toggle('light-theme');
-            this.classList.toggle('active');
-
-            // Save theme preference
-            if (body.classList.contains('light-theme')) {
-                localStorage.setItem('theme', 'light');
-            } else {
-                localStorage.setItem('theme', 'dark');
-            }
-        });
 
         // Smooth navigation
         document.querySelectorAll("nav a[href^='#']").forEach(link => {
@@ -177,6 +171,17 @@
             link.addEventListener('click', () => {
                 miniMenu.classList.remove('active');
                 menuToggle.classList.remove('open');
+            });
+        });
+
+        // Footer wordmark glow follows the pointer
+        document.querySelectorAll('.footer-mark').forEach(mark => {
+            mark.addEventListener('pointermove', (e) => {
+                const r = mark.getBoundingClientRect();
+                const mx = ((e.clientX - r.left) / r.width * 100).toFixed(0) + '%';
+                const my = ((e.clientY - r.top) / r.height * 100).toFixed(0) + '%';
+                if (mx !== mark.dataset.mx) mark.style.setProperty('--mx', mark.dataset.mx = mx);
+                if (my !== mark.dataset.my) mark.style.setProperty('--my', mark.dataset.my = my);
             });
         });
     </script>

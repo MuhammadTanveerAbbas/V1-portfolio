@@ -26,6 +26,8 @@
     function apply(theme) {
         root.classList.toggle('light-theme', theme === 'light');
         if (toggle) toggle.classList.toggle('active', theme === 'light');
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.setAttribute('content', theme === 'light' ? '#ffffff' : '#000000');
     }
 
     function save(theme) {

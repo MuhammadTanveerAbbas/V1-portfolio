@@ -1,10 +1,3 @@
-// Smooth navigation scroll
-document.querySelectorAll("nav a[href^='#']").forEach((link) => {
-  link.addEventListener("click", function (e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute("href"));
-    const offset = document.querySelector("header").offsetHeight;
-    const top = target.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top, behavior: "smooth" });
-  });
-});
+// Anchor scrolling is handled by native CSS in assets/css/style.css:
+// html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+// Reduced-motion users get an instant jump via the media query there.

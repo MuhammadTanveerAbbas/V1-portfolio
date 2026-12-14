@@ -104,10 +104,7 @@
         <div class="content-fit">
             <div class="des">
                 <h2 class="title">Digital Experiences</h2>
-                <p>I turn ideas into effective and high performing websites and web applications that help businesses
-                    attract customers, strengthen their brand, and achieve real, lasting results. Whether it is building
-                    from scratch or improving what you already have, I focus on creating solutions that are fast,
-                    reliable, and designed to grow with your business.</p>
+                <p>I turn ideas into effective, high-performing websites and web applications that help businesses attract customers, strengthen their brands, and achieve lasting results. Whether building from scratch or improving an existing solution, I focus on creating fast, reliable, secure, and scalable digital experiences that grow with your business, align with your goals, and leverage the latest tech.</p>
             </div>
         </div>
     </section>
@@ -116,10 +113,7 @@
         <div class="content-fit">
             <div class="des">
                 <h2 class="title">Web Development</h2>
-                <p>I create fast, responsive, and reliable websites and web applications using React, Tailwind CSS, and
-                    RESTful APIs. From simple landing pages to complete online platforms, I build scalable and efficient
-                    solutions that help your business grow, attract customers, and stand out online with strong
-                    performance, modern design, and lasting impact.</p>
+                <p>I create fast, responsive, and reliable websites and web applications using React, Tailwind CSS, and RESTful APIs. From simple landing pages to complete online platforms, I build scalable and efficient solutions that help your business grow, attract customers, and stand out online through exceptional performance, modern design, and lasting impact, tailored to your unique business identity needs.</p>
             </div>
         </div>
     </section>
@@ -181,17 +175,6 @@
     <script>
         document.documentElement.style.visibility = 'visible';
         document.documentElement.style.opacity = '1';
-
-        // Smooth navigation
-        document.querySelectorAll("nav a[href^='#']").forEach(link => {
-            link.addEventListener("click", function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute("href"));
-                const offset = document.querySelector("header").offsetHeight;
-                const top = target.getBoundingClientRect().top + window.scrollY - offset;
-                window.scrollTo({ top, behavior: 'smooth' });
-            });
-        });
 
         // Mini menu
         const menuToggle = document.getElementById('menuToggle');

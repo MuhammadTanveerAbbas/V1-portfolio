@@ -43,7 +43,7 @@ A clean, minimal, and fully responsive personal portfolio built with pure HTML, 
 | Project | Stack | Links |
 |---|---|---|
 | **Validax**: Real-time email validation and serverless contact forms | HTML · CSS · JS | [Preview](https://validax.netlify.app/) · [GitHub](https://github.com/MuhammadTanveerAbbas/Validax-Email-Validation) |
-| **CineSearch**: Movie discovery by rating, year, language and region | React · Tailwind · Appwrite | [Preview](https://cinesearch-movies.vercel.app/) · [GitHub](https://github.com/MuhammadTanveerAbbas/CineSearch) |
+| **CineSearch**: Movie discovery by rating, year, language and region | React · Tailwind · TMDB | [Preview](https://cinesearch-movies.vercel.app/) · [GitHub](https://github.com/MuhammadTanveerAbbas/CineSearch) |
 | **MacBook Animation**: WebGL-powered 3D interactive experience | React · Tailwind · Three.js | [Preview](https://macbook-animation.vercel.app/) · [GitHub](https://github.com/MuhammadTanveerAbbas/Macbook-Animation) |
 | **AI Summarizer**: Turns any article URL into a concise AI summary | React · Tailwind · Web API | [Preview](https://url-ai-summarizer.vercel.app/) · [GitHub](https://github.com/MuhammadTanveerAbbas/ai-summarizer-app) |
 
